@@ -4,11 +4,8 @@ The rule catalogue for [`evnx scan`](https://github.com/urwithajit9/evnx): optio
 tested packs of secret-detection rules that you add to a project or to your own
 machine, on request, and that evnx checks byte for byte before every scan.
 
-> ⚠️ **Status: works with evnx v0.13.0, which is not released yet.** The first pack,
-> `gitleaks`, is here and `evnx scan rules add gitleaks` fetches it, but only an evnx
-> built from `main` has that command until the v0.13.0 release. Sections below that
-> say *planned* were the design; the importer table and the layout reflect what was
-> built.
+> **Status: works with evnx 0.16.1** (checked 2026-12-27: every pack loads and its
+> fixtures pass). Packs need evnx 0.13.0 or later: `evnx scan rules add gitleaks`.
 
 ---
 
@@ -213,7 +210,7 @@ Two properties hold throughout:
 
 ## The `evnx scan` command list
 
-### Available today (evnx 0.12)
+### Scanning
 
 | Command / flag | What it does |
 |---|---|
@@ -222,27 +219,24 @@ Two properties hold throughout:
 | `--extensions <EXT>` | Read only these extensions |
 | `--max-file-size <SIZE>` | Skip larger walked files |
 | `--pattern <REGEX>` | Add one custom pattern for this run |
-| `--severity <LEVEL>` | Lowest level to report (today this filters on *confidence*) |
+| `--severity <LEVEL>` | Lowest level to report: `critical`, `high`, `medium`, `low` (before 0.13.0 this filtered on confidence) |
 | `--ignore-placeholders` / `--no-ignore-placeholders` | Skip or keep filler values |
 | `--format pretty\|json\|sarif\|github` | Output format |
 | `--exit-zero` | Never fail on findings (still exits 2 when the scan can't run) |
 | `--include-ignored` | Report files git ignores |
 | `[[scan.patterns]]`, `[scan] disable` in `.evnx.toml` | Project patterns; switch built-in rules off (announced) |
 
-### Planned for v0.13.0
-
-**Changes to `evnx scan`:**
+### Rules and baselines (since v0.13.0)
 
 | Command / flag | What it does |
 |---|---|
-| `--severity <LEVEL>` | ⚠️ *Changes meaning:* filters on **risk**: `critical`, `high`, `medium`, `low` |
-| `--confidence <LEVEL>` | New: filters on **certainty**: `high`, `medium`, `low` |
+| `--confidence <LEVEL>` | Filters on **certainty**: `high`, `medium`, `low` |
 | `--rules <FILE>` | Add a rule file for this run. Repeatable |
 | `--baseline <FILE>` | Use a baseline other than `.evnx/baseline.json` |
 | `--update-baseline` | Record today's findings as known, then exit 0 |
 | `# evnx:allow <rule-id> — reason` | Written in a scanned file: accepts that finding on this line or the next |
 
-**The new `evnx scan rules` group:**
+**The `evnx scan rules` group:**
 
 | Command | What it does |
 |---|---|
@@ -253,9 +247,9 @@ Two properties hold throughout:
 | `evnx scan rules update [<name>] [-y]` | Fetch again, show the diff, ask before replacing |
 | `evnx scan rules remove <name>` | Delete a pack and its lock entry |
 
-**Output changes (JSON `schema_version: 2`):** every finding gains a stable
+**In the JSON output** every finding has a stable
 `rule_id`, a `severity` beside its `confidence`, and a `status` of `new`, `known`
-(in the baseline) or `allowed` (by an inline marker). In SARIF, `ruleId` becomes the
+(in the baseline) or `allowed` (by an inline marker). In SARIF, `ruleId` is the
 stable id and `level` comes from severity.
 
 ### Later
