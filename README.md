@@ -4,7 +4,7 @@ The rule catalogue for [`evnx scan`](https://github.com/urwithajit9/evnx): optio
 tested packs of secret-detection rules that you add to a project or to your own
 machine, on request, and that evnx checks byte for byte before every scan.
 
-> **Status: works with evnx 0.16.1** (checked 2026-12-27: every pack loads and its
+> **Status: works with evnx 0.17.1** (checked 2027-01-02: every pack loads and its
 > fixtures pass). Packs need evnx 0.13.0 or later: `evnx scan rules add gitleaks`.
 
 ---
